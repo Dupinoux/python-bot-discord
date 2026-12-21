@@ -5,14 +5,14 @@ RAID_ROLES = {
         "dps": ("⚔️", "DPS", 6),
     },
     "Sommet d'Hyjal (20 joueurs)": {
-        "tank": ("🛡️", "Tank", 4),
+        "tank": ("🛡️", "Tank", 2),
         "heal": ("💚", "Heal", 4),
-        "dps": ("⚔️", "DPS", 12),
+        "dps": ("⚔️", "DPS", 14),
     },
     "Repaire d'Onyxia (40 joueurs)": {
-        "tank": ("🛡️", "Tank", 8),
+        "tank": ("🛡️", "Tank", 2),
         "heal": ("💚", "Heal", 8),
-        "dps": ("⚔️", "DPS", 24),
+        "dps": ("⚔️", "DPS", 30),
     },
 }
 
