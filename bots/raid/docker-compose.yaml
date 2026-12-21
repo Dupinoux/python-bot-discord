@@ -1,0 +1,15 @@
+services:
+  wow-raid-bot:
+    build:
+      context: ../..
+      dockerfile: bots/raid/Dockerfile
+    container_name: wow-raid-bot
+    restart: unless-stopped
+    environment:
+      DISCORD_TOKEN: ${DISCORD_TOKEN:?DISCORD_TOKEN manquant dans .env}
+      GUILD_ID: ${GUILD_ID:-}
+    volumes:
+      - raid-data:/data
+
+volumes:
+  raid-data:

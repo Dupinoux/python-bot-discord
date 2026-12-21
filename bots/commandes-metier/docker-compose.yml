@@ -1,0 +1,16 @@
+services:
+  craft-bot:
+    build: .
+    container_name: craft-bot
+    restart: unless-stopped
+    environment:
+      DISCORD_TOKEN: ${DISCORD_TOKEN:?DISCORD_TOKEN manquant dans .env}
+      GUILD_ID: ${GUILD_ID:-}
+      ORDER_CHANNEL_ID: ${ORDER_CHANNEL_ID:-}
+      REFRESH_HOURS: ${REFRESH_HOURS:-6}
+      CREATE_THREAD: ${CREATE_THREAD:-1}
+    volumes:
+      - craft-data:/data
+
+volumes:
+  craft-data:

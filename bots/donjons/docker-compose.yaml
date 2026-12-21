@@ -1,0 +1,15 @@
+services:
+  wow-bot:
+    build:
+      context: ../..
+      dockerfile: bots/donjons/Dockerfile
+    container_name: wow-dungeon-bot
+    restart: unless-stopped
+    environment:
+      DISCORD_TOKEN: ${DISCORD_TOKEN:?DISCORD_TOKEN manquant dans .env}
+      GUILD_ID: ${GUILD_ID:-}
+    volumes:
+      - bot-data:/data
+
+volumes:
+  bot-data:

@@ -1,0 +1,1 @@
+"""Dungeon signup bot."""
