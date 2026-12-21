@@ -933,7 +933,7 @@ async def raid(
 
     if raid not in RAIDS:
         await interaction.response.send_message(
-            "❌ Raid inconnu : choisis Raid 10, Raid 20 ou Raid 40.",
+            "❌ Raid inconnu : choisis une instance dans la liste.",
             ephemeral=True,
         )
         return

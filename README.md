@@ -26,7 +26,8 @@ test -f .env || cp .env.example .env
 docker compose up -d --build
 ```
 
-La commande `/raid` propose Raid 10, Raid 20 ou Raid 40. Les compositions sont
+La commande `/raid` propose Les profondeurs des Saisons (10 joueurs), Sommet
+d'Hyjal (20 joueurs) ou Repaire d'Onyxia (40 joueurs). Les compositions sont
 respectivement 2/2/6, 4/4/12 et 8/8/24 (Tank/Heal/DPS). Le bot inclut aussi
 `/raid-calendrier` et la commande administrateur `/raid-nettoyage`. Ses données
 sont isolées dans le volume Docker `raid-data`.
@@ -50,7 +51,3 @@ Les fichiers `.env` locaux ne doivent pas être partagés. Le bot de donjons
 et le bot de raids utilisent `DISCORD_TOKEN` et `GUILD_ID` depuis leur `.env`.
 `GUILD_ID` peut rester vide pour une synchronisation globale des commandes.
 
-## Archive
-
-`archive/bot.py.BACK` conserve l'ancienne copie de `bot.py`; elle n'est pas
-utilisée par les configurations Docker.

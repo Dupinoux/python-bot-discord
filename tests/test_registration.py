@@ -31,9 +31,9 @@ class RegistrationTests(unittest.TestCase):
 
     def test_raid_sizes_have_expected_role_quotas(self):
         expected_quotas = {
-            "Raid 10": (2, 2, 6),
-            "Raid 20": (4, 4, 12),
-            "Raid 40": (8, 8, 24),
+            "Les profondeurs des Saisons (10 joueurs)": (2, 2, 6),
+            "Sommet d'Hyjal (20 joueurs)": (4, 4, 12),
+            "Repaire d'Onyxia (40 joueurs)": (8, 8, 24),
         }
         self.assertEqual(set(RAIDS), set(expected_quotas))
         for raid, quotas in expected_quotas.items():
@@ -42,10 +42,13 @@ class RegistrationTests(unittest.TestCase):
                 tuple(roles[role][2] for role in ("tank", "heal", "dps")),
                 quotas,
             )
+        self.assertEqual(get_roles("Raid 10"), get_roles(RAIDS[0]))
+        self.assertEqual(get_roles("Raid 20"), get_roles(RAIDS[1]))
+        self.assertEqual(get_roles("Raid 40"), get_roles(RAIDS[2]))
 
     def test_raid_embed_uses_raid_capacity(self):
         event = {
-            "raid": "Raid 20",
+            "raid": "Sommet d'Hyjal (20 joueurs)",
             "ts": 1_798_000_000,
             "author_id": 10,
             "signups": {"20": {"role": "tank", "class": "warrior"}},
@@ -54,11 +57,11 @@ class RegistrationTests(unittest.TestCase):
             event,
             event_key="raid",
             event_emoji="⚔️",
-            roles=get_roles("Raid 20"),
+            roles=get_roles("Sommet d'Hyjal (20 joueurs)"),
             class_emojis={},
         )
 
-        self.assertEqual(embed.title, "⚔️ Raid 20")
+        self.assertEqual(embed.title, "⚔️ Sommet d'Hyjal (20 joueurs)")
         self.assertEqual([field.name for field in embed.fields], [
             "🛡️ Tank (1/4)",
             "💚 Heal (0/4)",
@@ -69,7 +72,7 @@ class RegistrationTests(unittest.TestCase):
         timestamp = int(datetime(2026, 12, 22, 20, 0, tzinfo=TZ).timestamp())
         events = {
             "456": {
-                "raid": "Raid 40",
+                "raid": "Repaire d'Onyxia (40 joueurs)",
                 "ts": timestamp,
                 "guild_id": 7,
                 "signups": {},
@@ -85,7 +88,7 @@ class RegistrationTests(unittest.TestCase):
             roles_for_event=get_roles,
         )
 
-        self.assertIn("Raid 40", embed.description)
+        self.assertIn("Repaire d'Onyxia (40 joueurs)", embed.description)
         self.assertIn("0/40", embed.description)
 
 
